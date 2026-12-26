@@ -1,0 +1,459 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Permet de cacher un élément avec l'attribut hidden, même s'il a un display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #8FE3FF;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.poster {
+  min-height: 100vh;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: clamp(56px, 8vw, 110px);
+  line-height: .95;
+  margin: 0;
+  color: #8FE3FF;
+  text-shadow: 0 0 6px rgba(143, 227, 255, .9), 0 0 22px rgba(111, 211, 255, .7), 0 0 56px rgba(111, 211, 255, .4);
+  letter-spacing: .02em;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.label {
+  font-family: Orbitron, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .3em;
+  color: #8FE3FF;
+  text-align: right;
+  text-shadow: 0 0 8px rgba(143, 227, 255, .7);
+}
+
+/* Rangée des onglets de mois */
+.onglets-mois {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.onglet-mois {
+  font-family: Orbitron, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  padding: 10px 14px;
+  background: #000;
+  color: #8FE3FF;
+  border: 2px solid #8B5CF6;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 3px #A78BFA, 0 0 10px rgba(139, 92, 246, .5);
+}
+
+.onglet-mois:hover {
+  box-shadow: 0 0 4px #E9D5FF, 0 0 14px #A78BFA;
+}
+
+.onglet-mois.actif {
+  background: rgba(139, 92, 246, .35);
+  color: #fff;
+  box-shadow: 0 0 4px #E9D5FF, 0 0 14px #A78BFA;
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  flex: 1;
+}
+
+.months {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Le mois ouvert, en grand */
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: #000;
+  border: 2px solid #C4B5FD;
+  border-radius: 6px;
+  box-shadow: 0 0 3px #E9D5FF, 0 0 10px #A78BFA, 0 0 24px #8B5CF6, 0 0 48px rgba(139, 92, 246, .7), inset 0 0 6px #A78BFA, inset 0 0 20px rgba(139, 92, 246, .6);
+}
+
+.mname {
+  font-family: Orbitron, sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: #8FE3FF;
+  text-shadow: 0 0 6px rgba(143, 227, 255, .9), 0 0 18px rgba(111, 211, 255, .55);
+  letter-spacing: .06em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mname small {
+  font-size: 16px;
+  opacity: .7;
+  letter-spacing: .18em;
+}
+
+.wd {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+  color: #8FE3FF;
+  opacity: .6;
+  letter-spacing: .1em;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Une case de jour */
+.cell {
+  position: relative;
+  min-height: 96px;
+  padding: 8px 10px;
+  border: 1px solid #C4B5FD;
+  border-radius: 4px;
+  font-family: Orbitron, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #8FE3FF;
+  background: #000;
+  box-shadow: 0 0 3px #E9D5FF, 0 0 8px #A78BFA, inset 0 0 6px #A78BFA;
+  cursor: pointer;
+}
+
+.cell:hover {
+  box-shadow: 0 0 4px #E9D5FF, 0 0 14px #A78BFA, inset 0 0 8px #A78BFA;
+}
+
+.cell.we {
+  color: #FF4FA3;
+  text-shadow: 0 0 6px rgba(255, 79, 163, .9);
+}
+
+.cell.avec-exos {
+  background: #14081c;
+}
+
+.cell.selection {
+  border-color: #8FE3FF;
+  box-shadow: 0 0 4px #8FE3FF, 0 0 14px #8FE3FF;
+}
+
+/* Case vide, avant le 1er ou après le dernier jour du mois */
+.cell.vide {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+  cursor: default;
+}
+
+.foot {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 22px;
+  border-left: 2px solid #A78BFA;
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  color: #8FE3FF;
+  text-shadow: 0 0 8px rgba(143, 227, 255, .6);
+}
+
+.legende {
+  opacity: .8;
+  font-size: 13px;
+}
+
+.bouton-site {
+  width: 100%;
+  font-family: Orbitron, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  padding: 12px 14px;
+  background: #000;
+  color: #8FE3FF;
+  border: 2px solid #C4B5FD;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 3px #E9D5FF, 0 0 10px #A78BFA, inset 0 0 6px #A78BFA;
+}
+
+.bouton-site.actif {
+  background: rgba(139, 92, 246, .35);
+  color: #fff;
+}
+
+/* Onglets PROGRESSION et RECUL */
+.onglet-site {
+  border: 2px solid #8B5CF6;
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 0 3px #A78BFA, 0 0 10px rgba(139, 92, 246, .5), inset 0 0 6px rgba(139, 92, 246, .4);
+}
+
+.onglet-site summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.onglet-site summary::-webkit-details-marker {
+  display: none;
+}
+
+.onglet-site summary::before {
+  content: "▶";
+  font-size: 12px;
+  opacity: .8;
+  transition: transform .2s;
+}
+
+.onglet-site[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.contenu {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 0 16px 14px;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.contenu p {
+  margin: 6px 0;
+}
+
+.resume {
+  opacity: .7;
+  font-size: 12px;
+}
+
+.stat-bloc {
+  border-top: 1px solid rgba(196, 181, 253, .4);
+  padding: 10px 0;
+}
+
+.stat-titre {
+  font-family: Orbitron, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+/* Fenêtre d'un jour */
+.fenetre {
+  width: min(600px, 92vw);
+  padding: 22px;
+  background: #000;
+  color: #8FE3FF;
+  border: 2px solid #C4B5FD;
+  border-radius: 8px;
+  box-shadow: 0 0 3px #E9D5FF, 0 0 12px #A78BFA, 0 0 30px #8B5CF6, inset 0 0 12px rgba(139, 92, 246, .5);
+}
+
+.fenetre::backdrop {
+  background: rgba(0, 0, 0, .75);
+}
+
+.entete-fenetre {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.entete-fenetre h2 {
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  margin: 0;
+  text-shadow: 0 0 6px rgba(143, 227, 255, .8);
+}
+
+#niveau-jour {
+  font-family: Orbitron, sans-serif;
+  font-size: 13px;
+  letter-spacing: .18em;
+  opacity: .7;
+}
+
+.aide {
+  opacity: .7;
+  font-size: 14px;
+}
+
+.liste {
+  height: 330px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 6px;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.choix {
+  background: #000;
+  color: #8FE3FF;
+  border: 1px solid #C4B5FD;
+  border-radius: 4px;
+  padding: 8px;
+  font-family: Orbitron, sans-serif;
+  font-size: 13px;
+}
+
+.valeur {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.entree {
+  width: 80px;
+  background: #000;
+  color: #8FE3FF;
+  border: 1px solid #A78BFA;
+  border-radius: 4px;
+  padding: 8px;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+}
+
+.unite {
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  letter-spacing: .1em;
+  opacity: .8;
+}
+
+.boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.boutons .bouton-site {
+  width: auto;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #FF4FA3;
+  outline-offset: 2px;
+}
+
+/* Écrans moyens : la liste des jours occupe toute la largeur, les stats passent dessous */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .foot {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: none;
+    border-top: 2px solid #A78BFA;
+  }
+
+  .cell {
+    min-height: 64px;
+    font-size: 16px;
+  }
+
+  .mname {
+    font-size: 32px;
+  }
+}
+
+/* Téléphone */
+@media (max-width: 480px) {
+  .poster {
+    padding: 24px 16px;
+  }
+
+  .month {
+    padding: 12px;
+  }
+
+  .wd,
+  .grid {
+    gap: 4px;
+  }
+
+  .cell {
+    min-height: 52px;
+    padding: 4px;
+    font-size: 14px;
+  }
+
+  .wd {
+    font-size: 11px;
+  }
+}

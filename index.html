@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planning sport 2027</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="poster">
+
+  <header class="top">
+    <h1>PLANNING<br>SPORT</h1>
+    <div class="label">SAISON 2027</div>
+  </header>
+
+  <!-- Onglets des mois, remplis par script.js -->
+  <nav id="onglets-mois" class="onglets-mois" aria-label="Choisir un mois"></nav>
+
+  <div class="layout">
+    <!-- Le mois ouvert, rempli par script.js -->
+    <section id="months" class="months"></section>
+
+    <aside class="foot">
+      <div class="legende">ÉCART = RÉSULTAT DU JOUR − DERNIÈRE SÉANCE</div>
+      <button id="mode-comparaison" class="bouton-site" type="button">COMPARER LES JOURS</button>
+      <button id="effacer-selection" class="bouton-site" type="button">EFFACER LA SÉLECTION</button>
+
+      <details class="onglet-site">
+        <summary>PROGRESSION</summary>
+        <div class="contenu" id="contenu-progression"></div>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<!-- Fenêtre d'un jour -->
+<dialog id="fenetre" class="fenetre">
+  <div class="entete-fenetre">
+    <h2 id="titre-jour"></h2>
+    <span id="niveau-jour"></span>
+  </div>
+  <p class="aide">Choisis les exercices faits ce jour-là</p>
+  <div id="liste-exos" class="liste"></div>
+  <div class="boutons">
+    <button id="fermer" class="bouton-site" type="button">FERMER</button>
+    <button id="enregistrer" class="bouton-site" type="button">ENREGISTRER</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
